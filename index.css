@@ -1,0 +1,897 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    background-color: rgb(255, 255, 215);
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+.header {
+    width: 100%;
+    line-height: 0;
+}
+
+.HeaderImg {
+    width: 100%;
+    display: block;
+}
+.navbar {
+    background-image: url("bg\ header.jpg"); /* Sesuaikan dengan nama file gambar kamu */
+    background-size: 100% 100%;             /* Membuat background pas selebar & setinggi kotak navbar */
+    background-repeat: no-repeat;
+    
+    width: 100%;
+    padding: 15px 20px;
+    border-top: 5px solid rgb(70, 15, 15);
+    border-bottom: 5px solid #ffbade;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.dropdown-analisis {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 180px;
+    background-color: #ffffff;
+    padding: 0;
+    border: 3px solid #5a2a27;
+    border-radius: 15px;
+    box-shadow: 0px 6px 0px #aee2ff;
+    overflow: hidden;
+    z-index: 999;
+}
+
+.dropdown:hover .dropdown-analisis {
+    display: flex;
+    flex-direction: column;
+}
+
+.dropdown-analisis a {
+    display: block;
+    padding: 12px 20px;
+    background-color: #ffffff;
+    border-bottom: 2px dashed #f8b4c4;
+    transition: 0.2s;
+}
+
+.dropdown-analisis a:last-child {
+    border-bottom: none;
+}
+
+/* Ganti warna background pas kursor diarahkan (hover) atau dipencet (active) */
+.dropdown-analisis a:hover,
+.dropdown-analisis a:active {
+    background-color: #aee2ff;
+}
+
+.dropdown-analisis img {
+    height: 45px;
+    width: auto;
+    display: block;
+    margin: 0 auto;
+    transition: 0.2s;
+}
+
+.dropdown-analisis a:hover img {
+    transform: scale(1.06);
+}
+.dropdown {
+    position: relative;
+    padding-bottom: 12px;
+    margin-bottom: -12px;
+}
+
+.dropdown-kerjasama {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 165px;
+    background-color: #ffffff;
+    border: 3px solid #5a2a27;
+    border-radius: 15px;
+    box-shadow: 0px 6px 0px #f8b4c4;
+    overflow: hidden;
+    z-index: 999;
+}
+
+.dropdown:hover .dropdown-kerjasama {
+    display: block;
+}
+
+.dropdown-kerjasama a {
+    display: block;
+    width: auto;
+    height: auto;
+    padding: 12px 16px;
+    color: #5a2a27;
+    background-color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 15px;
+    text-align: center;
+    border-bottom: 2px dashed #f8b4c4;
+    transition: 0.2s;
+}
+
+.dropdown-kerjasama a:last-child {
+    border-bottom: none;
+}
+
+.dropdown-kerjasama a:hover {
+    background-color: #aee2ff;
+    transform: none;
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    justify-content: space-evenly; /* Membuat jarak antar tombol menyebar merata */
+    align-items: center;
+    width: 100%;
+}
+
+.navbar ul li a img {
+    height: 65px;
+    display: block;
+    transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.navbar ul li a:hover img {
+    transform: scale(1.1);
+    filter: brightness(1.15);
+}
+
+.btn_home {
+    border-radius: 20px;
+    border: 3px solid #00546a;
+}
+
+.btn_analisis {
+    border-radius: 20px;
+    border: 3px solid #026a00;
+}
+
+.btn_kerjasama {
+    border-radius: 20px;
+    border: 3px solid #52006a;
+}
+
+.btn_aboutme {
+    border-radius: 20px;
+    border: 3px solid #6a4600;
+}
+
+.btn_sumber {
+    border-radius: 20px;
+    border: 3px solid #6A0000;
+}
+
+.bilateral_btn {
+    border-radius: 20px;
+    border: 3px solid #a83b74;
+}
+
+.regional_btn {
+    border-radius: 20px;
+    border: 3px solid #a83b74;
+}
+
+.multilateral_btn {
+    border-radius: 20px;
+    border: 3px solid #a83b74;
+}
+
+.btn_masalahsekitar {
+    border-radius: 20px;
+    border: 3px solid #736d34;
+}
+
+.btn_kondisi {
+    border-radius: 20px;
+    border: 3px solid #736d34;
+}
+
+.btn_solusi {
+    border-radius: 20px;
+    border: 3px solid #2f2f2f;
+}
+
+.btn_pancasilasdgs {
+    border-radius: 20px;
+    border: 3px solid #736d34;
+}
+
+.btn_sdgskerjasama {
+   border-radius: 20px;
+    border: 3px solid #736d34;
+}
+
+.btn_peluangpotensi {
+    border: 3px solid #736d34;
+    border-radius: 20px;
+}
+
+.btn_peranmsy {
+    border: 3px solid #736d34;
+    border-radius: 20px;
+}
+
+/* === BAGIAN PENGERTIAN SDGs & POSTER SEBELAHAN (HOME) === */
+/* === BAGIAN PENGERTIAN SDGs & POSTER SEBELAHAN (SOLID 100%) === */
+.wadah-home-sdgs {
+    position: relative;
+    z-index: 15;
+    opacity: 1 !important;
+    max-width: 960px;
+    margin: 25px auto 50px auto;
+    padding: 0 20px;
+    display: flex;
+    align-items: stretch;
+    gap: 24px;
+    font-family: 'Quicksand', sans-serif;
+    color: #5a2a27;
+}
+
+/* Kolom Kiri (Teks Pengertian - Solid Putih) */
+.kolom-pengertian {
+    flex: 1.4;
+    background-color: #ffffff;
+    opacity: 1;
+    border: 3px solid #5a2a27;
+    border-radius: 22px;
+    padding: 28px;
+    box-shadow: 0px 8px 0px #aee2ff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.badge-home {
+    align-self: flex-start;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 16px;
+    background-color: #aee2ff;
+    border: 2.5px solid #5a2a27;
+    border-radius: 50px;
+    padding: 5px 18px;
+    margin-bottom: 14px;
+}
+
+.kolom-pengertian h2 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.kolom-pengertian p {
+    font-size: 15.5px;
+    line-height: 1.75;
+    margin-bottom: 12px;
+}
+
+.kolom-pengertian p:last-child {
+    margin-bottom: 0;
+}
+
+/* Kolom Kanan (Poster - Solid Kuning Lembut) */
+.kolom-poster {
+    flex: 1;
+    background-color: #fffdf2;
+    opacity: 1;
+    border: 3px solid #5a2a27;
+    border-radius: 22px;
+    padding: 20px;
+    box-shadow: 0px 8px 0px #f8b4c4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.label-poster {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 14.5px;
+    background-color: #fff3b0;
+    border: 2px solid #5a2a27;
+    border-radius: 50px;
+    padding: 4px 16px;
+    margin-bottom: 14px;
+}
+
+.bingkai-poster {
+    width: 100%;
+    background-color: #ffffff;
+    opacity: 1;
+    border: 2.5px solid #5a2a27;
+    border-radius: 15px;
+    padding: 8px;
+    overflow: hidden;
+}
+
+.bingkai-poster img {
+    width: 100%;
+    height: auto;
+    opacity: 1 !important;
+    display: block;
+    border-radius: 10px;
+    object-fit: contain;
+}
+
+/* Otomatis turun ke bawah kalau dibuka di layar HP */
+@media (max-width: 768px) {
+    .wadah-home-sdgs {
+        flex-direction: column;
+    }
+}
+.area-kenalan {
+    position: relative;
+    padding: 60px 20px;
+    overflow: hidden;
+}
+
+.galeri-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 720px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 2fr;
+    gap: 12px;
+    padding: 15px;
+    box-sizing: border-box;
+    opacity: 0.25;
+    z-index: 1;
+}
+
+.panel {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: cover;
+    border-radius: 15px;
+    border: 2px solid #5a2a27;
+}
+
+.kotak-perkenalan {
+    position: relative;
+    z-index: 2;
+}
+
+.kotak-perkenalan {
+    background-color: #d8edfa;
+    width: 85%;
+    margin: 30px auto;
+    padding: 25px;
+    border: 2px solid #527b9c;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 5px 5px 0px #a6c9df;
+}
+
+.kotak-perkenalan h2 {
+    color: #285477;
+    font-size: 25px;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.kotak-perkenalan p {
+    color: #354e60;
+    font-size: 16px;
+    line-height: 1.8;
+    text-align: justify;
+    margin-top: 15px;
+}
+
+.kotak-perkenalan {
+    transition: 0.3s;
+}
+
+.kotak-perkenalan:hover {
+    box-shadow: 0px 0px 15px #75c9f5;
+    border-color: #4a9bc9;
+}
+
+.kotak-perkenalan h2 {
+    color: #285477;
+    font-size: 25px;
+    margin-top: 20px;
+    margin-bottom: 10px;
+
+    width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    border-right: 3px solid #285477;
+    animation: mengetik 3s steps(32) forwards,
+               kursor 0.7s infinite;
+}
+
+@keyframes mengetik {
+    from {
+        width: 0;
+    }
+    to {
+        width: 32.5ch;
+    }
+}
+
+@keyframes kursor {
+    50% {
+        border-color: transparent;
+    }
+}
+
+
+
+/* Pembungkus Utama Konten */
+.wadah-sdgs {
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 0 20px;
+    font-family: 'Quicksand', sans-serif;
+    color: #5a2a27;
+}
+
+/* Judul Gaya Stiker */
+.judul-stiker {
+    position: relative;
+    z-index: 5;
+    opacity: 1;
+    display: block;
+    width: fit-content;
+    margin: 0 auto 25px auto;
+    padding: 12px 38px;
+    background-color: #aee2ff;
+    border: 3.5px solid #5a2a27;
+    margin-top: +70px;
+    border-radius: 50px;
+    box-shadow: 0px 6px 0px #f8b4c4;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 34px;
+    color: #5a2a27;
+    text-align: center;
+    letter-spacing: 1px;
+    transition: 0.2s;           /* Biar animasinya halus */
+}
+
+.judul-stiker:hover {
+    transform: scale(1.15);     /* Membesar sedikit pas kursor diarahkan */
+}
+/* Kotak Pengertian Utama */
+.kartu-pengertian {
+    background-color: #ffffff;
+    opacity: 1;
+    border: 3px solid #5a2a27;
+    border-radius: 22px;
+    z-index: 5;
+    padding: 25px 30px;
+    width: 100%;
+    box-shadow: 0px 8px 0px #f8b4c4;
+    margin-bottom: 35px;
+    position: relative;
+}
+
+.kartu-pengertian p {
+    font-size: 16px;
+    line-height: 1.75;
+    margin-bottom: 12px;
+}
+
+.kartu-pengertian p:last-child {
+    margin-bottom: 0;
+}
+
+.label-kapsul-tengah {
+    display: inline-block;
+    font-family: 'Negrita Pro', 'Fredoka', sans-serif;
+    font-size: 20px;
+    background-color: #aee2ff;
+    color: #5a2a27;
+    padding: 8px 26px;
+    border: 3px solid #5a2a27;
+    border-radius: 50px;
+    box-shadow: 0px 5px 0px #f8b4c4;
+    margin-bottom: 12px;
+}
+
+/* Efek Stabilo Kuning */
+.stabilo {
+    background-color: #fff3b0;
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-weight: 700;
+}
+
+/* === GAYA RODA INTERAKTIF SDGs (SEBELAH-SEBELAHAN) === */
+.seksi-roda-sdg {
+    position: relative;
+    z-index: 5;
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 10px;
+}
+
+.judul-roda {
+    display: inline-block;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 22px;
+    background-color: #fff3b0;
+    color: #5a2a27;
+    padding: 8px 24px;
+    border: 3px solid #5a2a27;
+    border-radius: 50px;
+    box-shadow: 0px 5px 0px #f8b4c4;
+    margin-bottom: 10px;
+    transition: transform 0.3s ease;
+}
+
+.judul-roda:hover{
+    transform: scale(1.15)
+}
+
+.petunjuk-roda {
+    font-size: 14px;
+    color: #5a2a27;
+    margin-bottom: 25px;
+}
+
+/* Container Kiri & Kanan */
+.layout-roda-flex {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    padding: 0 24px;
+    max-width: 1100px;
+    width: 100%;
+    margin: 0 auto;
+    text-align: left;
+    box-sizing: border-box;
+} /* <--- TANDA TUTUP INI TADI HILANG */
+/* Kolom Kiri (Penjelasan) */
+.kolom-info-sdg {
+    flex: 1 1 420px;         /* Lebar dasar ideal 420px, bisa melar/menyusut proporsional */
+    min-width: 320px;        /* Mencegah kotak mengecil sampai kurus seperti di gambar */
+    max-width: 480px;
+}
+
+/* Kolom Kanan (Roda) */
+.kolom-roda-visual {
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+}
+
+/* Kartu Penjelasan Dinamis */
+.kartu-info-sdg {
+    background-color: #ffffff;
+    border: 3px solid #5a2a27;
+    border-radius: 22px;
+    padding: 22px 25px;
+    margin-bottom: 18px;
+    box-shadow: 0px 8px 0px #aee2ff;
+    transition: transform 0.25s ease;
+}
+
+.badge-nomor {
+    display: inline-block;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 15px;
+    color: #ffffff;
+    background-color: #e5243b;
+    padding: 5px 16px;
+    border: 2.5px solid #5a2a27;
+    border-radius: 50px;
+    margin-bottom: 10px;
+}
+
+.kartu-info-sdg h3 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 20px;
+    color: #5a2a27;
+    margin-bottom: 8px;
+}
+
+.kartu-info-sdg p {
+    font-size: 15px;
+    line-height: 1.65;
+    color: #5a2a27;
+}
+
+/* Tombol Putar */
+.kontrol-roda {
+    display: flex;
+    justify-content: flex-start;
+    gap: 12px;
+}
+
+.btn-putar {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 14.5px;
+    background-color: #aee2ff;
+    color: #5a2a27;
+    padding: 8px 18px;
+    border: 3px solid #5a2a27;
+    border-radius: 50px;
+    box-shadow: 0px 4px 0px #5a2a27;
+    cursor: pointer;
+    transition: 0.15s;
+}
+
+.btn-putar:hover {
+    background-color: #f8b4c4;
+    transform: translateY(-2px);
+}
+
+.btn-putar:active {
+    transform: translateY(2px);
+    box-shadow: 0px 1px 0px #5a2a27;
+}
+
+/* Bingkai Pemotong Setengah Lingkaran */
+.bingkai-setengah-roda {
+    position: relative;
+    width: 500px;         /* Diperlebar dari 440px -> 500px */
+    height: 260px;        /* Disesuaikan dari 230px -> 260px (setengah lingkaran + padding) */
+    overflow: hidden;
+    padding-top: 15px;
+}
+
+/* Panah Penunjuk di Atas Roda */
+.penunjuk-atas {
+    position: absolute;
+    top: -2px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 24px;
+    color: #5a2a27;
+    z-index: 20;
+    text-shadow: 0px 2px 0px #ffffff;
+}
+
+/* Lingkaran Penuh Roda SDGs */
+.roda-sdg {
+    position: relative;
+    width: 480px;         /* Diperlebar dari 420px -> 480px */
+    height: 480px;        /* Diperlebar dari 420px -> 480px */
+    margin: 0 auto;
+    border-radius: 50%;
+    border: 4px solid #5a2a27;
+    box-shadow: 0px 0px 0px 6px #f8b4c4;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Tombol Angka 1 - 17 di Pinggir Roda */
+.item-sdg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 38px;
+    height: 38px;
+    margin-left: -19px;
+    margin-top: -19px;
+    border-radius: 50%;
+    border: 2.5px solid #5a2a27;
+    color: #ffffff;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0px 3px 0px #5a2a27;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.item-sdg:hover,
+.item-sdg.aktif {
+    box-shadow: 0px 0px 0px 4px #fff3b0, 0px 4px 0px #5a2a27;
+}
+
+/* Lingkaran Tengah Roda */
+.pusat-roda {
+    position: absolute;
+    bottom: -90px;        /* Disesuaikan dari -80px -> -90px */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 180px;         /* Diperlebar sedikit dari 160px -> 180px */
+    height: 180px;        /* Diperlebar sedikit dari 160px -> 180px */
+    background-color: #ffffff;
+    border: 4px solid #5a2a27;
+    border-radius: 50%;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    padding-top: 25px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 19px;
+    font-weight: bold;
+    color: #5a2a27;
+    line-height: 1.2;
+    text-align: center;
+}
+
+/* Responsif: Otomatis numpuk atas-bawah di layar tablet/HP */
+@media (max-width: 820px) {
+    .layout-roda-flex {
+        flex-direction: column;
+    }
+    .kontrol-roda {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 560px) {
+    .bingkai-setengah-roda {
+        width: 340px;
+        height: 180px;
+    }
+    .roda-sdg {
+        width: 320px;
+        height: 320px;
+    }
+    .item-sdg {
+        width: 32px;
+        height: 32px;
+        margin-left: -16px;
+        margin-top: -16px;
+        font-size: 12px;
+    }
+    .pusat-roda {
+        width: 130px;
+        height: 130px;
+        bottom: -65px;
+        padding-top: 18px;
+        font-size: 15px;
+    }
+}
+
+.bg-bawah-panel {
+    position: absolute;   /* Mengikuti panjang halaman mulai dari bawah panel */
+    top: 720px;           /* Mulai tepat di bawah tinggi .galeri-bg (720px) */
+    left: 0;
+    width: 100%;
+    height: calc(100% - 720px); /* Memenuhi sisa halaman dari bawah panel sampai paling bawah */
+    object-fit: cover;    /* Foto pas tanpa gepeng */
+    opacity: 0.25;        /* Atur tingkat samar fotonya */
+    z-index: 0;           /* Di belakang kartu & roda SDGs */
+    pointer-events: none; /* Supaya tidak menghalangi klik tombol/roda */
+}
+
+/* === GAYA 5 PILAR SDGs (MENUMPUK -> MENYEBAR) === */
+.seksi-5-pilar {
+    position: relative;
+    z-index: 20; /* Pastikan lebih tinggi dari background atau elemen lain */
+    text-align: center;
+    margin: 40px auto 30px auto;
+    padding: 0 15px;
+}
+
+.petunjuk-pilar {
+    font-size: 14px;
+    color: #5a2a27;
+    margin-bottom: 20px;
+}
+
+/* Wadah Panggung Kartu */
+.wadah-kartu-5p {
+    position: relative;
+    z-index: 21;
+    height: 255px;
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+/* Gaya Dasar Setiap Kartu Pilar */
+.kartu-pilar {
+    position: absolute;
+    width: 205px;
+    height: 235px;
+    background-color: #ffffff;
+    border: 3px solid #5a2a27;
+    border-radius: 20px;
+    padding: 18px 15px;
+    box-shadow: 0px 7px 0px #f8b4c4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+    user-select: none;
+}
+
+.ikon-pilar {
+    width: 48px;
+    height: 48px;
+    border: 2.5px solid #5a2a27;
+    border-radius: 50%;
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+.kartu-pilar h4 {
+    font-family: 'Negrita Pro', 'Fredoka', sans-serif;
+    font-size: 15.5px;
+    color: #5a2a27;
+    margin-bottom: 6px;
+}
+
+.kartu-pilar p {
+    font-size: 13px;
+    line-height: 1.45;
+    color: #5a2a27;
+    margin: 0;
+}
+
+.badge-klik-pilar {
+    margin-top: auto;
+    font-size: 11.5px;
+    font-weight: bold;
+    background-color: #fff3b0;
+    color: #5a2a27;
+    padding: 4px 12px;
+    border: 2px solid #5a2a27;
+    border-radius: 50px;
+}
+
+/* === POSISI AWAL: MENUMPUK DI TENGAH === */
+.wadah-kartu-5p .p1 { transform: translateX(0) rotate(-7deg); z-index: 1; }
+.wadah-kartu-5p .p2 { transform: translateX(0) rotate(5deg); z-index: 2; }
+.wadah-kartu-5p .p4 { transform: translateX(0) rotate(-4deg); z-index: 3; }
+.wadah-kartu-5p .p5 { transform: translateX(0) rotate(6deg); z-index: 4; }
+.wadah-kartu-5p .p3 {
+    transform: translateX(0) rotate(0deg);
+    z-index: 5; /* Kartu tengah paling depan saat bertumpuk */
+    box-shadow: 0px 8px 0px #aee2ff;
+}
+
+.wadah-kartu-5p:not(.tersebar):hover .p3 {
+    transform: translateY(-6px) scale(1.03);
+}
+
+/* === POSISI SAAT DIKLIK: MENYEBAR KE KIRI & KANAN === */
+.wadah-kartu-5p.tersebar .p1 { transform: translateX(-440px) rotate(-3deg); box-shadow: 0px 7px 0px #f8b4c4; }
+.wadah-kartu-5p.tersebar .p2 { transform: translateX(-220px) rotate(-1.5deg); box-shadow: 0px 7px 0px #aee2ff; }
+.wadah-kartu-5p.tersebar .p3 { transform: translateX(0px) rotate(0deg); box-shadow: 0px 7px 0px #fff3b0; }
+.wadah-kartu-5p.tersebar .p4 { transform: translateX(220px) rotate(1.5deg); box-shadow: 0px 7px 0px #f8b4c4; }
+.wadah-kartu-5p.tersebar .p5 { transform: translateX(440px) rotate(3deg); box-shadow: 0px 7px 0px #aee2ff; }
+
+.wadah-kartu-5p.tersebar .kartu-pilar:hover {
+    transform: translateY(-8px) scale(1.04);
+    z-index: 10;
+}
+
+/* Responsif untuk layar tablet/HP agar tidak kepotong ke samping */
+@media (max-width: 1100px) {
+    .wadah-kartu-5p.tersebar {
+        height: auto;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+    .wadah-kartu-5p.tersebar .kartu-pilar {
+        position: relative;
+        transform: none !important;
+    }
+}
+

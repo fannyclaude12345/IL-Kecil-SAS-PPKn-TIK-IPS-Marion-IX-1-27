@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>SAS TIK - Marion IX-1/27</title>
+        <link rel="stylesheet" href="index.css">
+        <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+        <style>
+            /* Pengaman agar tidak ada gap putih di header */
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+            html, body {
+                margin: 0;
+                padding: 0;
+                width: 100%;
+                overflow-x: hidden;
+            }
+            .header {
+                width: 100%;
+                line-height: 0;
+            }
+            .HeaderImg {
+                width: 100%;
+                display: block;
+            }
+
+            /* Gaya khusus 4 Pilar SDGs (Uncover) */
+            .seksi-4-pilar {
+                position: relative;
+                z-index: 5;
+                text-align: center;
+                margin: 40px auto;
+                max-width: 1120px;
+                padding: 0 20px;
+            }
+            .sdgs-container {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 20px;
+                margin-top: 15px;
+            }
+            .pilar-card {
+                position: relative;
+                width: 245px;
+                height: 330px;
+                border-radius: 20px;
+                border: 3px solid #5a2a27;
+                overflow: hidden;
+                box-shadow: 0px 7px 0px #f8b4c4;
+                cursor: pointer;
+                background-color: #ffffff;
+                display: block;
+            }
+            .pilar-card input[type="checkbox"] {
+                display: none;
+            }
+            .pilar-content {
+                padding: 20px;
+                height: 100%;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                text-align: center;
+            }
+            .pilar-content h3 {
+                font-family: 'Fredoka', sans-serif;
+                font-size: 17px;
+                margin-bottom: 10px;
+                color: #5a2a27;
+            }
+            .pilar-content p {
+                font-family: 'Quicksand', sans-serif;
+                font-size: 13.5px;
+                color: #5a2a27;
+                line-height: 1.5;
+            }
+            .pilar-cover {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                color: white;
+                transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+                z-index: 2;
+                padding: 20px;
+                text-align: center;
+            }
+            .pilar-cover .icon {
+                font-size: 2.8rem;
+                margin-bottom: 10px;
+            }
+            .pilar-cover span {
+                font-family: 'Fredoka', sans-serif;
+                font-size: 1.15rem;
+                letter-spacing: 1px;
+            }
+            .pilar-cover small {
+                margin-top: 8px;
+                font-size: 0.8rem;
+                opacity: 0.9;
+            }
+            .sosial .pilar-cover { background: linear-gradient(135deg, #e5243b, #c5192d); }
+            .ekonomi .pilar-cover { background: linear-gradient(135deg, #dda63a, #bf8b2e); }
+            .lingkungan .pilar-cover { background: linear-gradient(135deg, #4c9f38, #3f7e44); }
+            .hukum .pilar-cover { background: linear-gradient(135deg, #0a97d9, #00689d); }
+
+            .pilar-card input[type="checkbox"]:checked ~ .pilar-cover {
+                transform: translateY(-100%);
+            }
+        </style>
+    </head>
+    <body>
+        <div class="header">
+            <img class="HeaderImg" src="header web sdgs.png" alt="Header Web SDGs">
+        </div>
+
+        <nav class="navbar">
+            <ul>
+                <li>
+                    <a href="SAS_91_27.html">
+                        <img src="home.png" alt="Beranda" class="btn_home">
+                    </a>
+                </li>
+                <li class="dropdown">
+                    <a href="analisis.html">
+                        <img src="analisis sdgs.png" alt="Analisis SDGs" class="btn_analisis">
+                    </a>
+                    <div class="dropdown-analisis">
+                        <a href="masalahsekitar.html">
+                            <img src="masalah sekitar.png" alt="Permasalahan di Sekitarku" class="btn_masalahsekitar">
+                        </a>
+                        <a href="pancasilasdgs.html">
+                            <img src="pancasila sdgs.png" alt="Pancasila dengan SDGs" class="btn_pancasilasdgs">
+                        </a>
+                        <a href="kerjasamasdgs.html">
+                            <img src="sdgs kerjasama.png" alt="Kerjasama dengan SDGs" class="btn_sdgskerjasama">
+                        </a>
+                    </div>
+                </li>
+                <li>
+                    <a href="solusi.html">
+                        <img src="solusi.png" alt="Solusi" class="btn_solusi">
+                    </a>
+                </li>
+                <li class="dropdown">
+                    <a href="kerjasama.html">
+                        <img src="kerja sama.png" alt="Kerjasama" class="btn_kerjasama">
+                    </a>
+                    <div class="dropdown-kerjasama">
+                        <a href="bilateral.html">
+                            <img src="bilateral_btn.png" alt="Bilateral" class="bilateral_btn">
+                        </a>
+                        <a href="regional.html">
+                            <img src="regional_btn.png" alt="Regional" class="regional_btn">
+                        </a>
+                        <a href="multilateral.html">
+                            <img src="multilateral_btn.png" alt="Multilateral" class="multilateral_btn">
+                        </a>
+                    </div>
+                </li>
+                <li>
+                    <a href="aboutme.html">
+                        <img src="about me.png" alt="About Me" class="btn_aboutme">
+                    </a>
+                </li>
+                <li>
+                    <a href="sumber.html">
+                        <img src="sumber.png" alt="Sumber" class="btn_sumber">
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="area-kenalan">
+            <div class="galeri-bg">
+                <img src="kerjasama1.jpeg" class="panel" alt="Kerjasama 1">
+                <img src="kerjasama2.jpg" class="panel" alt="Kerjasama 2">
+                <img src="kerjasama3.jpg" class="panel" alt="Kerjasama 3">
+                <img src="kerjasama4.jpg" class="panel" alt="Kerjasama 4">
+                <img src="kerjasama5.jpg" class="panel" alt="Kerjasama 5">
+                <img src="kerjasama6.jpg" class="panel" alt="Kerjasama 6">
+                <img src="kerjasama7.jpg" class="panel" alt="Kerjasama 7">
+                <img src="kerjasama8.jpg" class="panel" alt="Kerjasama 8">
+                <img src="kerjasama9.jpg" class="panel" alt="Kerjasama 9">
+            </div>
+            <img src="bg home.jpg" alt="Background Bawah" class="bg-bawah-panel">
+
+            <section class="kotak-perkenalan">
+                <h2>Halo! Kenalan yuk dengan website ini!</h2>
+                <div class="garis-hias"></div>
+                <p>Website ini dibuat untuk memenuhi tugas IL Kecil yang merupakan kolaborasi dari mata pelajaran PPKn, IPS, dan TIK. Tidak hanya itu, website ini juga bertujuan untuk memperluas wawasan dan memperdalam pengetahuan kita mengenai 17 tujuan SDGs, kondisi penerapannya saat ini, serta berbagai informasi menarik lainnya.
+                    Maka dari itu, sebagai generasi penerus bangsa yang akan menentukan masa depan dunia, yuk, perkaya ilmu dan tingkatkan kepedulian kita mulai dari sekarang!</p>
+            </section>
+
+            <!-- Bagian Pengertian SDGs -->
+            <section class="wadah-sdgs">
+                <h1 class="judul-stiker">Pengertian SDGs</h1>
+
+                <div class="kartu-pengertian">
+                    <p>
+                        <strong>Sustainable Development Goals (SDGs)</strong> atau <em>Tujuan Pembangunan Berkelanjutan</em> adalah kesepakatan pembangunan global yang disahkan oleh Perserikatan Bangsa-Bangsa (PBB) pada September 2015.
+                    </p>
+                    <p>
+                        Program ini berisi <span class="stabilo">17 Tujuan</span> dan <span class="stabilo">169 Target</span> yang diharapkan tercapai pada tahun <strong>2030</strong> untuk mengakhiri kemiskinan, melindungi bumi, serta menjamin kesejahteraan seluruh manusia dengan prinsip utama <strong>"No One Left Behind"</strong> (tidak ada satu pun yang tertinggal).
+                    </p>
+                </div>
+                <!-- KOLOM KANAN: GAMBAR POSTER -->
+    <div class="wadah-home-sdgs">
+    <!-- KOLOM KIRI: PENGERTIAN SDGs -->
+    <div class="kolom-pengertian">
+        <span class="badge-home">🌍 Apa itu SDGs?</span>
+        <h2>Sustainable Development Goals</h2>
+        <p>
+            <b>SDGs (Tujuan Pembangunan Berkelanjutan)</b> adalah kesepakatan pembangunan global yang disusun oleh Perserikatan Bangsa-Bangsa (PBB) bersama negara-negara di dunia untuk menciptakan kehidupan yang lebih baik, adil, dan berkelanjutan hingga tahun 2030.
+        </p>
+        <p>
+            SDGs terdiri dari <b>17 tujuan utama</b> yang saling berkaitan, mulai dari pengentasan kemiskinan, kesehatan, kesetaraan gender, pelestarian lingkungan, hingga <b>pendidikan berkualitas (SDG 4)</b>.
+        </p>
+    </div>
+
+    <!-- KOLOM KANAN: GAMBAR POSTER -->
+    <div class="kolom-poster">
+        <span class="label-poster">📌 Poster Kampanye SDGs</span>
+        <div class="bingkai-poster">
+            <img src="poster sdg.jpg" alt="Poster SDGs">
+        </div>
+    </div>
+</div>
+            </section>
+
+            <!-- Bagian 4 Pilar SDGs (Uncover) -->
+            <section class="seksi-4-pilar">
+                <div class="judul-roda">4 Pilar Pembangunan SDGs</div>
+                <p class="petunjuk-roda">Klik masing-masing kartu untuk membuka penjelasannya!</p>
+
+                <div class="sdgs-container">
+                    <!-- Pilar 1 -->
+                    <label class="pilar-card sosial">
+                        <input type="checkbox">
+                        <div class="pilar-cover">
+                            <div class="icon">🤝</div>
+                            <span>PILAR 1</span>
+                            <small>(Klik untuk membuka)</small>
+                        </div>
+                        <div class="pilar-content">
+                            <h3>Pilar Pembangunan Sosial</h3>
+                            <p>Berfokus pada pemenuhan hak dasar manusia secara adil dan setara. Pilar ini mencakup upaya mengakhiri kemiskinan dan kelaparan, menjamin kehidupan sehat, menyediakan pendidikan berkualitas, serta mewujudkan kesetaraan gender bagi seluruh lapisan masyarakat.</p>
+                        </div>
+                    </label>
+
+                    <!-- Pilar 2 -->
+                    <label class="pilar-card ekonomi">
+                        <input type="checkbox">
+                        <div class="pilar-cover">
+                            <div class="icon">📈</div>
+                            <span>PILAR 2</span>
+                            <small>(Klik untuk membuka)</small>
+                        </div>
+                        <div class="pilar-content">
+                            <h3>Pilar Pembangunan Ekonomi</h3>
+                            <p>Bertujuan mendorong pertumbuhan ekonomi yang inklusif dan berkelanjutan. Fokus utamanya meliputi akses energi bersih, penciptaan lapangan kerja yang layak, pengembangan inovasi dan infrastruktur, pengurangan kesenjangan, serta penguatan kemitraan global.</p>
+                        </div>
+                    </label>
+
+                    <!-- Pilar 3 -->
+                    <label class="pilar-card lingkungan">
+                        <input type="checkbox">
+                        <div class="pilar-cover">
+                            <div class="icon">🌱</div>
+                            <span>PILAR 3</span>
+                            <small>(Klik untuk membuka)</small>
+                        </div>
+                        <div class="pilar-content">
+                            <h3>Pilar Pembangunan Lingkungan</h3>
+                            <p>Berkomitmen menjaga kelestarian alam dan pengelolaan sumber daya secara berkelanjutan. Pilar ini mencakup akses air bersih dan sanitasi, kota yang berkelanjutan, konsumsi yang bertanggung jawab, penanganan perubahan iklim, serta perlindungan ekosistem laut dan darat.</p>
+                        </div>
+                    </label>
+
+                    <!-- Pilar 4 -->
+                    <label class="pilar-card hukum">
+                        <input type="checkbox">
+                        <div class="pilar-cover">
+                            <div class="icon">⚖️</div>
+                            <span>PILAR 4</span>
+                            <small>(Klik untuk membuka)</small>
+                        </div>
+                        <div class="pilar-content">
+                            <h3>Pilar Hukum & Tata Kelola</h3>
+                            <p>Menjadi fondasi bagi terwujudnya masyarakat yang damai, adil, dan inklusif. Pilar ini menekankan pada kepastian hukum, penghapusan segala bentuk kekerasan, serta pembangunan institusi publik yang efektif, transparan, dan akuntabel di semua tingkatan.</p>
+                        </div>
+                    </label>
+                </div>
+            </section>
+
+            <!-- Bagian Roda Interaktif 17 SDGs (Layout Sebelah-sebelahan) -->
+            <div class="seksi-roda-sdg">
+                <div class="judul-roda">Roda Putar: 17 Tujuan SDGs</div>
+                <p class="petunjuk-roda">Klik nomor pada roda atau gunakan tombol untuk melihat penjelasannya!</p>
+
+                <div class="layout-roda-flex">
+                    <!-- KOLOM KIRI: Kotak Penjelasan + Tombol -->
+                    <div class="kolom-info-sdg">
+                        <div class="kartu-info-sdg" id="kartuInfoSdg">
+                            <div class="badge-nomor" id="sdgNomor">Tujuan #1</div>
+                            <h3 id="sdgJudul">Tanpa Kemiskinan (No Poverty)</h3>
+                            <p id="sdgDeskripsi">Mengakhiri segala bentuk kemiskinan di mana pun berada, termasuk menjamin akses terhadap sumber daya ekonomi dan layanan dasar bagi masyarakat rentan.</p>
+                        </div>
+
+                        <div class="kontrol-roda">
+                            <button onclick="geserRoda(-1)" class="btn-putar">◀ Sebelumnya</button>
+                            <button onclick="geserRoda(1)" class="btn-putar">Selanjutnya ▶</button>
+                        </div>
+                    </div>
+
+                    <!-- KOLOM KANAN: Roda Setengah Lingkaran -->
+                    <div class="kolom-roda-visual">
+                        <div class="bingkai-setengah-roda">
+                            <div class="penunjuk-atas">▼</div>
+                            <div class="roda-sdg" id="rodaSdg"></div>
+                            <div class="pusat-roda">
+                                <span>17<br>SDGs</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const dataSdgs = [
+                { no: 1, warna: "#E5243B", judul: "Tanpa Kemiskinan (No Poverty)", desc: "Bertujuan untuk menghapus kemiskinan dalam segala bentuknya dengan memastikan setiap orang memiliki akses terhadap kebutuhan dasar, seperti tempat tinggal, makanan, pendidikan, dan pekerjaan yang layak." },
+                { no: 2, warna: "#DDA63A", judul: "Tanpa Kelaparan (Zero Hunger)", desc: "Bertujuan untuk mengakhiri kelaparan, meningkatkan ketahanan pangan, memperbaiki gizi, serta mendukung pertanian yang berkelanjutan agar semua orang mendapatkan makanan yang cukup dan bergizi." },
+                { no: 3, warna: "#4C9F38", judul: "Kehidupan Sehat dan Sejahtera", desc: "Bertujuan untuk memastikan setiap orang dapat hidup sehat dan memperoleh layanan kesehatan yang berkualitas, termasuk pencegahan penyakit, kesehatan ibu dan anak, serta kesejahteraan mental." },
+                { no: 4, warna: "#C5192D", judul: "Pendidikan Berkualitas", desc: "Bertujuan untuk memberikan pendidikan yang berkualitas, adil, dan merata bagi semua orang, serta memastikan setiap individu memiliki kesempatan untuk terus belajar dan mengembangkan kemampuannya." },
+                { no: 5, warna: "#FF3A21", judul: "Kesetaraan Gender", desc: "Bertujuan untuk menciptakan kesetaraan hak dan kesempatan antara perempuan dan laki-laki serta menghapus diskriminasi dan kekerasan berdasarkan gender." },
+                { no: 6, warna: "#26BDE2", judul: "Air Bersih dan Sanitasi Layak", desc: "Bertujuan untuk memastikan semua orang mendapatkan akses terhadap air bersih dan fasilitas sanitasi yang layak, sekaligus menjaga kebersihan serta kelestarian sumber daya air." },
+                { no: 7, warna: "#FCC30B", judul: "Energi Bersih dan Terjangkau", desc: "Bertujuan untuk menyediakan energi yang terjangkau, aman, dan ramah lingkungan bagi semua orang, termasuk dengan mengembangkan energi terbarukan seperti tenaga surya, angin, dan air." },
+                { no: 8, warna: "#A21942", judul: "Pekerjaan Layak dan Pertumbuhan Ekonomi", desc: "Bertujuan untuk mendorong pertumbuhan ekonomi yang berkelanjutan serta menyediakan pekerjaan yang layak, aman, dan adil dengan hak-hak pekerja yang terlindungi." },
+                { no: 9, warna: "#FD6925", judul: "Industri, Inovasi, dan Infrastruktur", desc: "Bertujuan untuk membangun infrastruktur yang berkualitas, mengembangkan industri yang berkelanjutan, serta mendorong inovasi dan kemajuan teknologi untuk mendukung kehidupan masyarakat." },
+                { no: 10, warna: "#DD1367", judul: "Berkurangnya Kesenjangan", desc: "Bertujuan untuk mengurangi kesenjangan sosial dan ekonomi di masyarakat serta memastikan setiap orang mendapatkan hak dan kesempatan yang sama tanpa diskriminasi, baik berdasarkan gender, usia, kondisi ekonomi, maupun latar belakang." },
+                { no: 11, warna: "#FD9D24", judul: "Kota dan Permukiman yang Berkelanjutan", desc: "Bertujuan untuk menciptakan kota dan lingkungan tempat tinggal yang aman, nyaman, inklusif, dan ramah lingkungan. Hal ini dapat dilakukan melalui penyediaan transportasi umum, ruang terbuka hijau, serta tempat tinggal yang layak." },
+                { no: 12, warna: "#BF8B2E", judul: "Konsumsi dan Produksi yang Bertanggung Jawab", desc: "Bertujuan untuk mendorong masyarakat menggunakan sumber daya secara bijak dan mengurangi limbah. Contohnya adalah mengurangi penggunaan plastik sekali pakai, mendaur ulang sampah, dan tidak membuang makanan." },
+                { no: 13, warna: "#3F7E44", judul: "Penanganan Perubahan Iklim", desc: "Bertujuan untuk mengambil tindakan nyata dalam menghadapi perubahan iklim dan dampaknya, seperti mengurangi emisi gas rumah kaca, menghemat energi, dan menjaga kelestarian lingkungan." },
+                { no: 14, warna: "#0A97D9", judul: "Ekosistem Lautan", desc: "Bertujuan untuk melindungi dan melestarikan ekosistem laut serta sumber daya di dalamnya. Contohnya adalah mengurangi pencemaran laut, mencegah penangkapan ikan berlebihan, dan menjaga terumbu karang." },
+                { no: 15, warna: "#56C02B", judul: "Ekosistem Daratan", desc: "Bertujuan untuk melindungi dan memulihkan ekosistem daratan, seperti hutan, gunung, dan keanekaragaman hayati. Upaya yang dapat dilakukan antara lain mencegah penebangan liar, melakukan reboisasi, dan melindungi hewan serta tumbuhan dari kepunahan." },
+                { no: 16, warna: "#00689D", judul: "Perdamaian, Keadilan, dan Kelembagaan Tangguh", desc: "Bertujuan untuk menciptakan masyarakat yang damai, adil, dan bebas dari kekerasan. Selain itu, tujuan ini mendorong penegakan hukum yang adil, perlindungan hak asasi manusia, serta lembaga pemerintahan yang transparan dan bertanggung jawab." },
+                { no: 17, warna: "#19486A", judul: "Kemitraan untuk Mencapai Tujuan", desc: "Bertujuan untuk memperkuat kerja sama antara berbagai negara, pemerintah, perusahaan, organisasi, dan masyarakat dalam mencapai seluruh tujuan SDGs. Kerja sama ini dapat dilakukan melalui pertukaran pengetahuan, teknologi, sumber daya, dan bantuan finansial." }
+            ];
+
+            const rodaEl = document.getElementById("rodaSdg");
+            if (!rodaEl) return;
+
+            const totalSdg = dataSdgs.length;
+            const sudutPerItem = 360 / totalSdg;
+            let indexAktif = 0;
+
+            const daftarWarna = dataSdgs.map((item, i) => {
+                const mulai = (i * (100 / totalSdg)).toFixed(2);
+                const selesai = ((i + 1) * (100 / totalSdg)).toFixed(2);
+                return `${item.warna} ${mulai}% ${selesai}%`;
+            }).join(", ");
+            rodaEl.style.background = `conic-gradient(from -${sudutPerItem / 2}deg, ${daftarWarna})`;
+
+            function susunTombolRoda() {
+                rodaEl.innerHTML = "";
+                const radius = window.innerWidth <= 560 ? 118 : 160;
+
+                dataSdgs.forEach((item, index) => {
+                    const btn = document.createElement("div");
+                    btn.className = "item-sdg" + (index === indexAktif ? " aktif" : "");
+                    btn.textContent = item.no;
+                    btn.style.backgroundColor = item.warna;
+
+                    const sudut = index * sudutPerItem - 90;
+                    const rad = (sudut * Math.PI) / 180;
+                    const x = Math.cos(rad) * radius;
+                    const y = Math.sin(rad) * radius;
+
+                    const rotasiRoda = -indexAktif * sudutPerItem;
+                    btn.style.transform = `translate(${x}px, ${y}px) rotate(${-rotasiRoda}deg) scale(${index === indexAktif ? 1.25 : 1})`;
+
+                    btn.onclick = () => pilihSdg(index);
+                    rodaEl.appendChild(btn);
+                });
+            }
+
+            function pilihSdg(index) {
+                indexAktif = (index + totalSdg) % totalSdg;
+                const data = dataSdgs[indexAktif];
+
+                const rotasiRoda = -indexAktif * sudutPerItem;
+                rodaEl.style.transform = `rotate(${rotasiRoda}deg)`;
+
+                const badge = document.getElementById("sdgNomor");
+                badge.textContent = `Tujuan #${data.no}`;
+                badge.style.backgroundColor = data.warna;
+                document.getElementById("sdgJudul").textContent = data.judul;
+                document.getElementById("sdgDeskripsi").textContent = data.desc;
+
+                const kartu = document.getElementById("kartuInfoSdg");
+                kartu.style.transform = "scale(1.02)";
+                setTimeout(() => kartu.style.transform = "scale(1)", 180);
+
+                susunTombolRoda();
+            }
+
+            window.geserRoda = function (arah) {
+                pilihSdg(indexAktif + arah);
+            };
+
+            pilihSdg(0);
+            window.addEventListener("resize", susunTombolRoda);
+        });
+        </script>
+    </body>
+</html>
