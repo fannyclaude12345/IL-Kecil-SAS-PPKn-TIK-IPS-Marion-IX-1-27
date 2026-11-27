@@ -1,0 +1,410 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow-x: hidden;
+    background-color: rgb(255, 255, 215);
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+@font-face {
+    font-family: 'Negrita Pro';
+    src: url('NegritaPro.ttf') format('truetype');
+}
+
+/* === HEADER & NAVBAR === */
+.header {
+    width: 100%;
+    line-height: 0;
+}
+
+.HeaderImg {
+    width: 100%;
+    display: block;
+}
+
+.navbar {
+    background-image: url("bg header.jpg");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    width: 100%;
+    height: auto;
+    padding: 15px 20px;
+    border-top: 5px solid rgb(70, 15, 15);
+    border-bottom: 5px solid #ffbade;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    width: 100%;
+}
+
+.navbar ul li a img {
+    height: 65px;
+    display: block;
+    transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.navbar ul li a:hover img {
+    transform: scale(1.1);
+    filter: brightness(1.15);
+}
+
+/* === DROPDOWN ANTI-MENGHILANG === */
+.dropdown {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 22px;
+    margin-bottom: -22px;
+}
+
+.dropdown-analisis,
+.dropdown-kerjasama {
+    display: none;
+    position: absolute;
+    top: calc(100% - 4px);
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 185px;
+    background-color: #ffffff;
+    padding: 0;
+    border: 3px solid #5a2a27;
+    border-radius: 15px;
+    overflow: hidden;
+    z-index: 99999;
+}
+
+.dropdown-analisis {
+    box-shadow: 0px 6px 0px #aee2ff;
+}
+
+.dropdown-kerjasama {
+    box-shadow: 0px 6px 0px #f8b4c4;
+}
+
+.dropdown:hover .dropdown-analisis,
+.dropdown:hover .dropdown-kerjasama {
+    display: flex;
+    flex-direction: column;
+}
+
+.dropdown-analisis a,
+.dropdown-kerjasama a {
+    display: block;
+    padding: 12px 20px;
+    background-color: #ffffff;
+    border-bottom: 2px dashed #f8b4c4;
+    transition: 0.2s;
+}
+
+.dropdown-analisis a:last-child,
+.dropdown-kerjasama a:last-child {
+    border-bottom: none;
+}
+
+.dropdown-analisis a:hover,
+.dropdown-analisis a:active,
+.dropdown-kerjasama a:hover,
+.dropdown-kerjasama a:active {
+    background-color: #aee2ff;
+}
+
+.dropdown-analisis img,
+.dropdown-kerjasama img {
+    height: 45px;
+    width: auto;
+    display: block;
+    margin: 0 auto;
+    transition: 0.2s;
+}
+
+.dropdown-analisis a:hover img,
+.dropdown-kerjasama a:hover img {
+    transform: scale(1.06);
+}
+
+/* === BORDER TOMBOL NAVBAR === */
+.btn_home {
+    border-radius: 20px;
+    border: 3px solid #00546a;
+}
+
+.btn_analisis {
+    border-radius: 20px;
+    border: 3px solid #026a00;
+}
+
+.btn_kerjasama {
+    border-radius: 20px;
+    border: 3px solid #52006a;
+}
+
+.btn_aboutme {
+    border-radius: 20px;
+    border: 3px solid #6a4600;
+}
+
+.btn_sumber {
+    border-radius: 20px;
+    border: 3px solid #6A0000;
+}
+
+.bilateral_btn,
+.regional_btn,
+.multilateral_btn {
+    border-radius: 20px;
+    border: 3px solid #a83b74;
+}
+
+.btn_masalahsekitar,
+.btn_kondisi,
+.btn_tantangan,
+.btn_peluangpotensi,
+.btn_peranmsy,
+.btn_pancasilasdgs,
+.btn_sdgskerjasama {
+    border-radius: 20px;
+    border: 3px solid #736d34;
+}
+
+.btn_solusi {
+    border-radius: 20px;
+    border: 3px solid #2f2f2f;
+}
+
+/* === AREA PANEL & BACKGROUND === */
+.area-kenalan {
+    position: relative;
+    width: 100%;
+    min-height: 750px;
+    padding: 50px 20px 80px 20px;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.galeri-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 720px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 12px;
+    padding: 15px;
+    box-sizing: border-box;
+    opacity: 0.25;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.panel {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: cover;
+    border-radius: 15px;
+    border: 2px solid #5a2a27;
+}
+
+.bg-bawah-panel {
+    position: absolute;
+    top: 720px;
+    left: 0;
+    width: 100%;
+    height: calc(100% - 720px);
+    object-fit: cover;
+    opacity: 0.25;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* === KONTEN UTAMA DI DEPAN PANEL === */
+.wadah-sdgs {
+    position: relative;
+    z-index: 5;
+    max-width: 850px;
+    margin: 20px auto;
+    padding: 0 20px;
+    font-family: 'Quicksand', sans-serif;
+    color: #5a2a27;
+}
+
+.judul-stiker {
+    position: relative;
+    z-index: 5;
+    display: block;
+    width: fit-content;
+    margin: 0 auto 25px auto;
+    padding: 12px 38px;
+    background-color: #aee2ff;
+    border: 3.5px solid #5a2a27;
+    border-radius: 50px;
+    box-shadow: 0px 6px 0px #f8b4c4;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 32px;
+    color: #5a2a27;
+    text-align: center;
+    letter-spacing: 1px;
+    transition: 0.2s;
+}
+
+.judul-stiker:hover {
+    transform: scale(1.08);
+}
+
+.kartu-pengertian {
+    position: relative;
+    z-index: 5;
+    background-color: #ffffff;
+    border: 3px solid #5a2a27;
+    border-radius: 22px;
+    padding: 25px 30px;
+    width: 100%;
+    box-shadow: 0px 8px 0px #f8b4c4;
+    margin-bottom: 35px;
+}
+
+.kartu-pengertian p {
+    font-size: 16px;
+    line-height: 1.75;
+    margin-bottom: 12px;
+}
+
+.kartu-pengertian p:last-child {
+    margin-bottom: 0;
+}
+
+.stabilo {
+    background-color: #fff3b0;
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-weight: 700;
+}
+
+/* Responsif di layar HP */
+@media (max-width: 650px) {
+    .galeri-bg {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: auto;
+    }
+    .judul-stiker {
+        font-size: 24px;
+        padding: 10px 24px;
+    }
+}
+
+/* === KONTEN PERMASALAHAN SDG 4 === */
+.wadah-masalah {
+    position: relative;
+    z-index: 5;
+    max-width: 960px;
+    margin: 15px auto 40px auto;
+    padding: 0 20px;
+    font-family: 'Quicksand', sans-serif;
+    color: #5a2a27;
+}
+
+.kartu-pengantar {
+    background-color: #ffffff;
+    border: 3px solid #5a2a27;
+    border-radius: 20px;
+    padding: 18px 26px;
+    box-shadow: 0px 6px 0px #fff3b0;
+    margin-bottom: 35px;
+    text-align: center;
+    font-size: 16px;
+    line-height: 1.65;
+}
+
+/* Susunan 2x2 Kartu Stiker */
+.grid-masalah {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px 24px;
+}
+
+.kartu-masalah {
+    position: relative;
+    background-color: #ffffff;
+    border: 3.5px solid #5a2a27;
+    border-radius: 22px;
+    padding: 28px 24px 22px 24px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Warna Bayangan & Badge Berbeda Tiap Kartu */
+.kartu-masalah.m1 {
+    box-shadow: 0px 8px 0px #aee2ff;
+}
+.kartu-masalah.m2 {
+    box-shadow: 0px 8px 0px #f8b4c4;
+}
+.kartu-masalah.m3 {
+    box-shadow: 0px 8px 0px #fff3b0;
+}
+.kartu-masalah.m4 {
+    box-shadow: 0px 8px 0px #c8f7dc;
+}
+
+/* Efek Hover Miring & Terangkat Ala Stiker */
+.kartu-masalah:hover {
+    transform: translateY(-6px) rotate(-1deg);
+}
+
+.kartu-masalah:nth-child(even):hover {
+    transform: translateY(-6px) rotate(1deg);
+}
+
+/* Stiker Nomor Bulat di Pojok Kiri Atas */
+.badge-masalah {
+    position: absolute;
+    top: -16px;
+    left: 22px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 16px;
+    color: #5a2a27;
+    padding: 4px 16px;
+    border: 3px solid #5a2a27;
+    border-radius: 50px;
+    box-shadow: 0px 3px 0px #5a2a27;
+}
+
+.m1 .badge-masalah { background-color: #aee2ff; }
+.m2 .badge-masalah { background-color: #f8b4c4; }
+.m3 .badge-masalah { background-color: #fff3b0; }
+.m4 .badge-masalah { background-color: #c8f7dc; }
+
+.kartu-masalah h3 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 20px;
+    margin-bottom: 10px;
+    color: #5a2a27;
+}
+
+.kartu-masalah p {
+    font-size: 15px;
+    line-height: 1.7;
+    text-align: justify;
+    margin: 0;
+}
+
+/* Otomatis jadi 1 kolom rapi di layar HP */
+@media (max-width: 720px) {
+    .grid-masalah {
+        grid-template-columns: 1fr;
+    }
+}

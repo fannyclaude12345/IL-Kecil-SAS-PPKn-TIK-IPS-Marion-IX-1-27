@@ -1,0 +1,847 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow-x: hidden;
+    background-color: rgb(255, 255, 215);
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+@font-face {
+    font-family: 'Negrita Pro';
+    src: url('NegritaPro.ttf') format('truetype');
+}
+
+/* === HEADER & NAVBAR === */
+.header {
+    width: 100%;
+    line-height: 0;
+}
+
+.HeaderImg {
+    width: 100%;
+    display: block;
+}
+
+.navbar {
+    background-image: url("bg header.jpg");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    width: 100%;
+    height: auto;
+    padding: 15px 20px;
+    border-top: 5px solid rgb(70, 15, 15);
+    border-bottom: 5px solid #ffbade;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    width: 100%;
+}
+
+.navbar ul li a img {
+    height: 65px;
+    display: block;
+    transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.navbar ul li a:hover img {
+    transform: scale(1.1);
+    filter: brightness(1.15);
+}
+
+/* === DROPDOWN ANTI-MENGHILANG === */
+.dropdown {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 22px;
+    margin-bottom: -22px;
+}
+
+.dropdown-analisis,
+.dropdown-kerjasama {
+    display: none;
+    position: absolute;
+    top: calc(100% - 4px);
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 185px;
+    background-color: #ffffff;
+    padding: 0;
+    border: 3px solid #5a2a27;
+    border-radius: 15px;
+    overflow: hidden;
+    z-index: 99999;
+}
+
+.dropdown-analisis {
+    box-shadow: 0px 6px 0px #aee2ff;
+}
+
+.dropdown-kerjasama {
+    box-shadow: 0px 6px 0px #f8b4c4;
+}
+
+.dropdown:hover .dropdown-analisis,
+.dropdown:hover .dropdown-kerjasama {
+    display: flex;
+    flex-direction: column;
+}
+
+.dropdown-analisis a,
+.dropdown-kerjasama a {
+    display: block;
+    padding: 12px 20px;
+    background-color: #ffffff;
+    border-bottom: 2px dashed #f8b4c4;
+    transition: 0.2s;
+}
+
+.dropdown-analisis a:last-child,
+.dropdown-kerjasama a:last-child {
+    border-bottom: none;
+}
+
+.dropdown-analisis a:hover,
+.dropdown-analisis a:active,
+.dropdown-kerjasama a:hover,
+.dropdown-kerjasama a:active {
+    background-color: #aee2ff;
+}
+
+.dropdown-analisis img,
+.dropdown-kerjasama img {
+    height: 45px;
+    width: auto;
+    display: block;
+    margin: 0 auto;
+    transition: 0.2s;
+}
+
+.dropdown-analisis a:hover img,
+.dropdown-kerjasama a:hover img {
+    transform: scale(1.06);
+}
+
+/* === BORDER TOMBOL NAVBAR === */
+.btn_home {
+    border-radius: 20px;
+    border: 3px solid #00546a;
+}
+
+.btn_analisis {
+    border-radius: 20px;
+    border: 3px solid #026a00;
+}
+
+.btn_kerjasama {
+    border-radius: 20px;
+    border: 3px solid #52006a;
+}
+
+.btn_aboutme {
+    border-radius: 20px;
+    border: 3px solid #6a4600;
+}
+
+.btn_sumber {
+    border-radius: 20px;
+    border: 3px solid #6A0000;
+}
+
+.bilateral_btn,
+.regional_btn,
+.multilateral_btn {
+    border-radius: 20px;
+    border: 3px solid #a83b74;
+}
+
+.btn_masalahsekitar,
+.btn_kondisi,
+.btn_tantangan,
+.btn_peluangpotensi,
+.btn_peranmsy,
+.btn_pancasilasdgs,
+.btn_sdgskerjasama {
+    border-radius: 20px;
+    border: 3px solid #736d34;
+}
+
+.btn_solusi {
+    border-radius: 20px;
+    border: 3px solid #2f2f2f;
+}
+
+/* === AREA PANEL & BACKGROUND === */
+.area-kenalan {
+    position: relative;
+    width: 100%;
+    min-height: 750px;
+    padding: 50px 20px 80px 20px;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.galeri-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 720px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 12px;
+    padding: 15px;
+    box-sizing: border-box;
+    opacity: 0.25;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.panel {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: cover;
+    border-radius: 15px;
+    border: 2px solid #5a2a27;
+}
+
+.bg-bawah-panel {
+    position: absolute;
+    top: 720px;
+    left: 0;
+    width: 100%;
+    height: calc(100% - 720px);
+    object-fit: cover;
+    opacity: 0.25;
+    z-index: 1;
+    pointer-events: none;
+}
+/* === PANCASILA & SDG 4 === */
+.wadah-pancasila {
+    position: relative;
+    z-index: 5;
+    max-width: 900px;
+    margin: 20px auto 50px auto;
+    padding: 0 20px;
+    font-family: 'Quicksand', sans-serif;
+    color: #5a2a27;
+}
+
+.kotak-utama {
+    background-color: #ffffff;
+    border: 3px solid #5a2a27;
+    border-radius: 20px;
+    padding: 20px 25px;
+    box-shadow: 0px 6px 0px #f8b4c4;
+    margin-bottom: 35px;
+    font-size: 16px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+.subjudul-bagian {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 22px;
+    background-color: #fff3b0;
+    display: inline-block;
+    padding: 6px 22px;
+    border: 3px solid #5a2a27;
+    border-radius: 50px;
+    margin-bottom: 20px;
+}
+
+/* Susunan 2x2 Kotak */
+.grid-pancasila {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.kartu-pancasila {
+    background-color: #ffffff;
+    border: 3px solid #5a2a27;
+    border-radius: 20px;
+    padding: 22px;
+    transition: transform 0.2s;
+}
+
+.kartu-pancasila.p1 { box-shadow: 0px 6px 0px #aee2ff; }
+.kartu-pancasila.p2 { box-shadow: 0px 6px 0px #f8b4c4; }
+.kartu-pancasila.p3 { box-shadow: 0px 6px 0px #fff3b0; }
+.kartu-pancasila.p4 { box-shadow: 0px 6px 0px #c8f7dc; }
+
+.kartu-pancasila:hover {
+    transform: translateY(-4px);
+}
+
+.tag-sila {
+    display: inline-block;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 13px;
+    padding: 3px 14px;
+    border: 2px solid #5a2a27;
+    border-radius: 50px;
+    margin-bottom: 10px;
+}
+
+.p1 .tag-sila { background-color: #aee2ff; }
+.p2 .tag-sila { background-color: #f8b4c4; }
+.p3 .tag-sila { background-color: #fff3b0; }
+.p4 .tag-sila { background-color: #c8f7dc; }
+
+.kartu-pancasila h3 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 18.5px;
+    margin-bottom: 8px;
+}
+
+.kartu-pancasila p {
+    font-size: 15px;
+    line-height: 1.65;
+    margin: 0;
+}
+
+/* Responsif di layar HP */
+@media (max-width: 700px) {
+    .grid-pancasila {
+        grid-template-columns: 1fr;
+    }
+}
+/* === STYLE BARU: BUKU CATATAN / STICKY NOTES ZIG-ZAG === */
+.wadah-pancasila-baru {
+    position: relative;
+    z-index: 10;
+    max-width: 820px;
+    margin: 20px auto 60px auto;
+    padding: 0 20px;
+    font-family: 'Quicksand', sans-serif;
+    color: #5a2a27;
+}
+
+/* Kotak Pengantar dengan Dekor Selotip */
+.kertas-pengantar {
+    position: relative;
+    background-color: #ffffff;
+    border: 3px solid #5a2a27;
+    border-radius: 18px;
+    padding: 26px 28px 22px 28px;
+    box-shadow: 6px 6px 0px #aee2ff;
+    margin-bottom: 40px;
+    text-align: center;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.selotip-atas {
+    position: absolute;
+    top: -13px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-2deg);
+    width: 110px;
+    height: 24px;
+    background-color: #fff3b0;
+    border: 2.5px solid #5a2a27;
+    border-radius: 5px;
+}
+
+/* Wadah Susunan Zig-Zag */
+.daftar-catatan {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.catatan {
+    width: 82%;
+    background-color: #ffffff;
+    border: 3px solid #5a2a27;
+    border-radius: 20px;
+    padding: 22px 26px;
+    transition: transform 0.2s;
+}
+
+/* Posisi Zig-Zag Kiri & Kanan */
+.catatan.kiri {
+    align-self: flex-start;
+    transform: rotate(-1deg);
+}
+
+.catatan.kanan {
+    align-self: flex-end;
+    transform: rotate(1deg);
+}
+
+.catatan:hover {
+    transform: rotate(0deg) scale(1.02);
+}
+
+/* Variasi Warna Pastel */
+.catatan.c-biru {
+    background-color: #f0f9ff;
+    box-shadow: -6px 6px 0px #aee2ff;
+}
+
+.catatan.c-pink {
+    background-color: #fff5f8;
+    box-shadow: 6px 6px 0px #f8b4c4;
+}
+
+.catatan.c-kuning {
+    background-color: #fffdf0;
+    box-shadow: -6px 6px 0px #fff3b0;
+}
+
+.catatan.c-hijau {
+    background-color: #f3fdf3;
+    box-shadow: 6px 6px 0px #c8f7dc;
+}
+
+/* Label Sila di Atas Judul */
+.stiker-sila {
+    display: inline-block;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 13.5px;
+    padding: 4px 16px;
+    border: 2.5px solid #5a2a27;
+    border-radius: 50px;
+    margin-bottom: 10px;
+}
+
+.c-biru .stiker-sila { background-color: #aee2ff; }
+.c-pink .stiker-sila { background-color: #f8b4c4; }
+.c-kuning .stiker-sila { background-color: #fff3b0; }
+.c-hijau .stiker-sila { background-color: #c8f7dc; }
+
+.catatan h3 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 19px;
+    margin-bottom: 8px;
+    color: #5a2a27;
+}
+
+.catatan p {
+    font-size: 15px;
+    line-height: 1.65;
+    margin: 0;
+}
+
+/* Otomatis rata tengah & penuh kalau dibuka di layar HP */
+@media (max-width: 650px) {
+    .catatan {
+        width: 100%;
+        transform: none;
+    }
+}
+/* === MODEL MODUL / BUKU CATATAN SIMPEL === */
+.wadah-modul {
+    position: relative;
+    z-index: 10;
+    max-width: 820px;
+    margin: 20px auto 50px auto;
+    padding: 0 20px;
+    font-family: 'Quicksand', sans-serif;
+    color: #5a2a27;
+}
+
+.kotak-info {
+    background-color: #ffffff;
+    border: 3px solid #5a2a27;
+    border-radius: 18px;
+    padding: 20px 25px;
+    box-shadow: 0px 6px 0px #aee2ff;
+    margin-bottom: 28px;
+    font-size: 16px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+.kotak-materi {
+    background-color: #ffffff;
+    border: 3px solid #5a2a27;
+    border-radius: 22px;
+    padding: 28px;
+    box-shadow: 0px 8px 0px #f8b4c4;
+}
+
+.kotak-materi h2 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 22px;
+    text-align: center;
+    margin-bottom: 22px;
+    padding-bottom: 12px;
+    border-bottom: 3px dashed #5a2a27;
+}
+
+.poin-item {
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    background-color: rgb(255, 255, 215);
+    border: 2.5px solid #5a2a27;
+    border-radius: 15px;
+    transition: background-color 0.2s;
+}
+
+.poin-item:last-child {
+    margin-bottom: 0;
+}
+
+/* Hover simpel: cuma ganti warna latar sedikit pas disentuh kursor */
+.poin-item:hover {
+    background-color: #fff8d6;
+}
+
+.badge-sila {
+    display: inline-block;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 13px;
+    padding: 3px 14px;
+    border: 2px solid #5a2a27;
+    border-radius: 50px;
+    margin-bottom: 8px;
+}
+
+.badge-sila.biru { background-color: #aee2ff; }
+.badge-sila.pink { background-color: #f8b4c4; }
+.badge-sila.kuning { background-color: #fff3b0; }
+.badge-sila.hijau { background-color: #c8f7dc; }
+
+.poin-item h3 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 18px;
+    margin-bottom: 6px;
+}
+
+.poin-item p {
+    font-size: 15px;
+    line-height: 1.65;
+    margin: 0;
+}
+/* === KONSEP BINDER / PEMBATAS BUKU INTERAKTIF === */
+.wadah-binder {
+    position: relative;
+    z-index: 10;
+    max-width: 780px;
+    margin: 20px auto 60px auto;
+    padding: 0 20px;
+    font-family: 'Quicksand', sans-serif;
+    color: #5a2a27;
+}
+
+.pengantar-binder {
+    background-color: #ffffff;
+    border: 3px solid #5a2a27;
+    border-radius: 20px;
+    padding: 20px 26px;
+    box-shadow: 0px 6px 0px #f8b4c4;
+    margin-bottom: 35px;
+    font-size: 16px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+.binder-box input[type="radio"] {
+    display: none;
+}
+
+/* Deretan Tab Pembatas di Atas Kotak */
+.binder-tabs {
+    display: flex;
+    gap: 8px;
+    padding-left: 16px;
+}
+
+.tab-btn {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 15px;
+    padding: 10px 20px;
+    border: 3px solid #5a2a27;
+    border-bottom: none;
+    border-radius: 16px 16px 0 0;
+    cursor: pointer;
+    position: relative;
+    top: 3px;
+    opacity: 0.75;
+    transition: 0.15s;
+}
+
+.tab-btn:hover {
+    opacity: 1;
+}
+
+.tab-btn.t1 { background-color: #aee2ff; }
+.tab-btn.t2 { background-color: #f8b4c4; }
+.tab-btn.t3 { background-color: #fff3b0; }
+.tab-btn.t4 { background-color: #c8f7dc; }
+
+/* Tab yang sedang aktif menyatu dengan kertas di bawahnya */
+#tab1:checked ~ .binder-tabs .t1,
+#tab2:checked ~ .binder-tabs .t2,
+#tab3:checked ~ .binder-tabs .t3,
+#tab4:checked ~ .binder-tabs .t4 {
+    opacity: 1;
+    padding-bottom: 13px;
+    z-index: 3;
+}
+
+/* Badan Kotak Binder */
+.binder-pages {
+    position: relative;
+    z-index: 2;
+    background-color: #ffffff;
+    border: 3.5px solid #5a2a27;
+    border-radius: 22px;
+    padding: 32px 30px;
+    box-shadow: 0px 8px 0px #5a2a27;
+    min-height: 210px;
+}
+
+/* Sembunyikan semua halaman dulu, tampilkan yang dipilih saja */
+.page-content {
+    display: none;
+}
+
+#tab1:checked ~ .binder-pages .p1,
+#tab2:checked ~ .binder-pages .p2,
+#tab3:checked ~ .binder-pages .p3,
+#tab4:checked ~ .binder-pages .p4 {
+    display: block;
+}
+
+.nomor-hal {
+    display: inline-block;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 13px;
+    padding: 4px 14px;
+    border: 2.5px solid #5a2a27;
+    border-radius: 50px;
+    margin-bottom: 12px;
+}
+
+.p1 .nomor-hal { background-color: #aee2ff; }
+.p2 .nomor-hal { background-color: #f8b4c4; }
+.p3 .nomor-hal { background-color: #fff3b0; }
+.p4 .nomor-hal { background-color: #c8f7dc; }
+
+.page-content h2 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 23px;
+    margin-bottom: 10px;
+    color: #5a2a27;
+}
+
+.page-content p {
+    font-size: 16px;
+    line-height: 1.75;
+    margin: 0;
+}
+
+/* Biar tab tetap rapi di layar HP */
+@media (max-width: 600px) {
+    .binder-tabs {
+        flex-wrap: wrap;
+        padding-left: 0;
+        gap: 6px;
+        margin-bottom: 8px;
+    }
+    .tab-btn {
+        border-bottom: 3px solid #5a2a27;
+        border-radius: 12px;
+        top: 0;
+        font-size: 13.5px;
+        padding: 7px 14px;
+    }
+}
+/* === DEKORASI SAMPING: RODA SDGs & PANCASILA === */
+.dekor-samping {
+    position: absolute;
+    z-index: 4;
+    user-select: none;
+    transition: transform 0.25s;
+}
+
+.dekor-samping:hover {
+    transform: scale(1.1) rotate(0deg) !important;
+}
+
+/* 1. Roda SDGs 17 Warna (Sisi Kiri) */
+.dekor-sdgs {
+    top: 85px;
+    left: -135px;
+    transform: rotate(-8deg);
+}
+
+.lingkaran-roda-sdgs {
+    width: 115px;
+    height: 115px;
+    border-radius: 50%;
+    border: 3.5px solid #5a2a27;
+    box-shadow: 0px 6px 0px #5a2a27;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* 17 Warna Resmi SDGs */
+    background: conic-gradient(
+        #e5243b 0deg 21deg,
+        #dda63a 21deg 42deg,
+        #4c9f38 42deg 63deg,
+        #c5192d 63deg 84deg,
+        #ff3a21 84deg 105deg,
+        #26bde2 105deg 127deg,
+        #fcc30b 127deg 148deg,
+        #a21942 148deg 169deg,
+        #fd6925 169deg 190deg,
+        #dd1367 190deg 211deg,
+        #fd9d24 211deg 232deg,
+        #bf8b2e 232deg 254deg,
+        #3f7e44 254deg 275deg,
+        #0a97d9 275deg 296deg,
+        #56c02b 296deg 317deg,
+        #00689d 317deg 338deg,
+        #19486a 338deg 360deg
+    );
+}
+
+.tengah-roda-sdgs {
+    width: 52px;
+    height: 52px;
+    background-color: #ffffff;
+    border: 3px solid #5a2a27;
+    border-radius: 50%;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 13px;
+    line-height: 1.1;
+    color: #5a2a27;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* 2. Stiker Pancasila 5 Lambang (Sisi Kanan) */
+.dekor-pancasila {
+    bottom: 20px;
+    right: -145px;
+    background-color: #fff3b0;
+    border: 3.5px solid #5a2a27;
+    border-radius: 22px;
+    padding: 12px 14px;
+    box-shadow: 0px 6px 0px #f8b4c4;
+    transform: rotate(7deg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.ikon-garuda {
+    font-size: 32px;
+    line-height: 1;
+}
+
+.teks-garuda {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    color: #5a2a27;
+}
+
+.titik-sila {
+    display: flex;
+    gap: 4px;
+    background-color: #ffffff;
+    padding: 3px 8px;
+    border: 2px solid #5a2a27;
+    border-radius: 50px;
+    font-size: 12px;
+}
+
+/* Sembunyikan dekor samping kalau layar sempit biar nggak nabrak teks */
+@media (max-width: 1100px) {
+    .dekor-samping {
+        display: none;
+    }
+}
+/* === DEKORASI GAMBAR PNG TRANSPARAN === */
+.stiker-png {
+    position: absolute;
+    width: 145px; /* Ubah angka ini kalau mau lebih besar atau kecil */
+    height: auto;
+    z-index: 4;
+    /* Efek outline & bayangan mengikuti bentuk gambar transparan */
+    filter: drop-shadow(3px 5px 0px #5a2a27);
+    transition: transform 0.2s;
+}
+
+.stiker-png:hover {
+    transform: scale(1.1) rotate(0deg);
+}
+
+/* Posisi Gambar Kiri (Roda SDGs) */
+.stiker-kiri {
+    top: 80px;
+    left: -155px;
+    transform: rotate(-8deg);
+}
+
+/* Posisi Gambar Kanan (Pancasila) */
+.stiker-kanan {
+    bottom: 10px;
+    right: -155px;
+    transform: rotate(8deg);
+}
+
+/* Sembunyikan kalau layar sempit biar nggak nutupin tulisan */
+@media (max-width: 1120px) {
+    .stiker-png {
+        display: none;
+    }
+}
+/* === KOTAK KESIMPULAN (SOLID) === */
+.kotak-kesimpulan {
+    position: relative;
+    z-index: 10;
+    background-color: #ffffff;
+    opacity: 1;
+    border: 3px solid #5a2a27;
+    border-radius: 20px;
+    padding: 28px 26px 22px 26px;
+    box-shadow: 0px 7px 0px #c8f7dc;
+    margin-top: 38px;
+    font-size: 16px;
+    line-height: 1.75;
+    text-align: center;
+    color: #5a2a27;
+}
+
+.label-kesimpulan {
+    position: absolute;
+    top: -16px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #c8f7dc;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 15px;
+    padding: 4px 18px;
+    border: 3px solid #5a2a27;
+    border-radius: 50px;
+    color: #5a2a27;
+}
+
+.kotak-kesimpulan p {
+    margin: 0;
+}

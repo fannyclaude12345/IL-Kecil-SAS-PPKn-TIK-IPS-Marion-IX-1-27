@@ -1,0 +1,412 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+@font-face {
+    font-family: 'Negrita Pro';
+    src: url('NegritaPro.ttf') format('truetype');
+}
+
+.btn_masalahsekitar {
+    border-radius: 20px;
+    border: 3px solid #736d34;
+}
+
+.btn_pancasilasdgs {
+    border-radius: 20px;
+    border: 3px solid #736d34;
+}
+
+.btn_sdgskerjasama {
+   border-radius: 20px;
+    border: 3px solid #736d34;
+}
+
+body {
+    background-color: #fdfbfb;
+    background-image: 
+        radial-gradient(at 15% 15%, rgba(184, 232, 252, 0.5) 0px, transparent 50%),
+        radial-gradient(at 85% 25%, rgba(249, 231, 159, 0.5) 0px, transparent 50%),
+        radial-gradient(at 50% 85%, rgba(245, 183, 177, 0.45) 0px, transparent 50%);
+    background-attachment: fixed;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    color: #222;
+    min-height: 100vh;
+    padding: 0; /* Diubah ke 0 agar header & navbar menempel penuh ke ujung layar */
+}
+
+/* --- HEADER & NAVBAR --- */
+.HeaderImg {
+    width: 100%;
+    display: block;
+}
+
+.navbar {
+    background-image: url("bg header.jpg");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    width: 100%;
+    padding: 15px 20px;
+    border-top: 5px solid rgb(70, 15, 15);
+    border-bottom: 5px solid #ffbade;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    width: 100%;
+}
+
+.navbar ul li a img {
+    height: 65px;
+    display: block;
+    transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.navbar ul li a:hover img {
+    transform: scale(1.1);
+    filter: brightness(1.15);
+}
+
+/* --- DROPDOWN --- */
+.dropdown {
+    position: relative;
+    padding-bottom: 12px;
+    margin-bottom: -12px;
+}
+
+.dropdown-analisis {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 180px;
+    background-color: #ffffff;
+    padding: 0;
+    border: 3px solid #5a2a27;
+    border-radius: 15px;
+    box-shadow: 0px 6px 0px #aee2ff;
+    overflow: hidden;
+    z-index: 999;
+}
+
+.dropdown:hover .dropdown-analisis {
+    display: flex;
+    flex-direction: column;
+}
+
+.dropdown-analisis a {
+    display: block;
+    padding: 12px 20px;
+    background-color: #ffffff;
+    border-bottom: 2px dashed #f8b4c4;
+    transition: 0.2s;
+}
+
+.dropdown-analisis a:last-child {
+    border-bottom: none;
+}
+
+.dropdown-analisis a:hover,
+.dropdown-analisis a:active {
+    background-color: #aee2ff;
+}
+
+.dropdown-analisis img {
+    height: 45px;
+    width: auto;
+    display: block;
+    margin: 0 auto;
+    transition: 0.2s;
+}
+
+.dropdown-analisis a:hover img {
+    transform: scale(1.06);
+}
+
+.dropdown-kerjasama {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 165px;
+    background-color: #ffffff;
+    border: 3px solid #5a2a27;
+    border-radius: 15px;
+    box-shadow: 0px 6px 0px #f8b4c4;
+    overflow: hidden;
+    z-index: 999;
+}
+
+.dropdown:hover .dropdown-kerjasama {
+    display: block;
+}
+
+.dropdown-kerjasama a {
+    display: block;
+    width: auto;
+    height: auto;
+    padding: 12px 16px;
+    color: #5a2a27;
+    background-color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 15px;
+    text-align: center;
+    border-bottom: 2px dashed #f8b4c4;
+    transition: 0.2s;
+}
+
+.dropdown-kerjasama a:last-child {
+    border-bottom: none;
+}
+
+.dropdown-kerjasama a:hover {
+    background-color: #aee2ff;
+    transform: none;
+}
+
+/* --- BORDER TOMBOL NAVBAR --- */
+.btn_home { border-radius: 20px; border: 3px solid #00546a; }
+.btn_analisis { border-radius: 20px; border: 3px solid #026a00; }
+.btn_kerjasama { border-radius: 20px; border: 3px solid #52006a; }
+.btn_aboutme { border-radius: 20px; border: 3px solid #6a4600; }
+.btn_sumber { border-radius: 20px; border: 3px solid #6A0000; }
+.bilateral_btn, .regional_btn, .multilateral_btn { border-radius: 20px; border: 3px solid #a83b74; }
+.btn_kasusnyata, .btn_kondisi, .btn_tantangan, .btn_peluangpotensi, .btn_peranmsy { border-radius: 20px; border: 3px solid #736d34; }
+.btn_solusi { border-radius: 20px; border: 3px solid #2f2f2f; }
+
+/* === HALAMAN KERJA SAMA BILATERAL === */
+.wadah-bilateral {
+    position: relative;
+    z-index: 10;
+    max-width: 900px;
+    margin: 20px auto 60px auto;
+    padding: 0 20px;
+    font-family: 'Quicksand', sans-serif;
+    color: #5a2a27;
+}
+
+.kartu-bilateral {
+    background-color: #ffffff;
+    border: 3px solid #5a2a27;
+    border-radius: 22px;
+    padding: 28px;
+    margin-bottom: 32px;
+}
+
+.kartu-bilateral.biru { box-shadow: 0px 8px 0px #aee2ff; }
+.kartu-bilateral.pink { box-shadow: 0px 8px 0px #f8b4c4; }
+.kartu-bilateral.kuning { box-shadow: 0px 8px 0px #fff3b0; }
+.kartu-bilateral.hijau { box-shadow: 0px 8px 0px #c8f7dc; }
+
+.label-bagian {
+    display: inline-block;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 18px;
+    padding: 6px 20px;
+    border: 3px solid #5a2a27;
+    border-radius: 50px;
+    margin-bottom: 16px;
+}
+
+.biru .label-bagian { background-color: #aee2ff; }
+.pink .label-bagian { background-color: #f8b4c4; }
+.kuning .label-bagian { background-color: #fff3b0; }
+.hijau .label-bagian { background-color: #c8f7dc; }
+
+.kartu-bilateral p {
+    font-size: 15.5px;
+    line-height: 1.7;
+    margin-bottom: 12px;
+}
+
+.pengantar-sub {
+    margin-bottom: 18px !important;
+}
+
+/* Kotak Contoh INOVASI di Bagian 1 */
+.kotak-contoh {
+    background-color: #f2faff;
+    border: 2.5px dashed #5a2a27;
+    border-radius: 16px;
+    padding: 18px 20px;
+    margin-top: 14px;
+}
+
+.tag-contoh {
+    display: inline-block;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 14px;
+    background-color: #fff3b0;
+    padding: 4px 14px;
+    border: 2px solid #5a2a27;
+    border-radius: 50px;
+    margin-bottom: 10px;
+}
+
+.kotak-contoh p {
+    margin: 0;
+}
+
+/* List 5 Kegiatan di Bagian 2 */
+.list-kegiatan {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.item-kegiatan {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    background-color: #fff8fa;
+    border: 2.5px solid #5a2a27;
+    border-radius: 16px;
+    padding: 14px 18px;
+    transition: background-color 0.2s;
+}
+
+.item-kegiatan:hover {
+    background-color: #ffeef2;
+}
+
+.angka-bulat {
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    background-color: #f8b4c4;
+    border: 2.5px solid #5a2a27;
+    border-radius: 50%;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+}
+
+.item-kegiatan h3 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 17px;
+    margin-bottom: 4px;
+}
+
+.item-kegiatan p {
+    font-size: 14.5px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Grid 5 Manfaat di Bagian 3 */
+.grid-manfaat {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+.box-manfaat {
+    background-color: #fffef2;
+    border: 2.5px solid #5a2a27;
+    border-radius: 16px;
+    padding: 16px 18px;
+    transition: transform 0.2s;
+}
+
+.box-manfaat:hover {
+    transform: translateY(-3px);
+}
+
+.box-manfaat.penuh {
+    grid-column: span 2;
+}
+
+.box-manfaat h3 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 16.5px;
+    margin-bottom: 6px;
+}
+
+.box-manfaat p {
+    font-size: 14.5px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Daftar Target SDG 4 di Bagian 4 */
+.daftar-target {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.item-target {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    background-color: #f4fdf7;
+    border: 2.5px solid #5a2a27;
+    border-radius: 16px;
+    padding: 15px 18px;
+}
+
+.badge-target {
+    flex-shrink: 0;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 14px;
+    background-color: #c8f7dc;
+    padding: 5px 14px;
+    border: 2.5px solid #5a2a27;
+    border-radius: 50px;
+    margin-top: 2px;
+}
+
+.item-target h3 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 17px;
+    margin-bottom: 4px;
+}
+
+.item-target p {
+    font-size: 14.5px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.penutup-bilateral {
+    background-color: #c8f7dc;
+    border: 2.5px solid #5a2a27;
+    border-radius: 15px;
+    padding: 14px 20px;
+    text-align: center;
+    font-weight: 700;
+}
+
+.penutup-bilateral p {
+    margin: 0;
+    font-size: 15px;
+}
+
+/* Responsif di layar HP */
+@media (max-width: 680px) {
+    .grid-manfaat {
+        grid-template-columns: 1fr;
+    }
+    .box-manfaat.penuh {
+        grid-column: span 1;
+    }
+    .item-target {
+        flex-direction: column;
+        gap: 8px;
+    }
+}

@@ -1,0 +1,691 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+@font-face {
+    font-family: 'Negrita Pro';
+    src: url('NegritaPro.ttf') format('truetype');
+}
+
+.btn_masalahsekitar {
+    border-radius: 20px;
+    border: 3px solid #736d34;
+}
+
+.btn_pancasilasdgs {
+    border-radius: 20px;
+    border: 3px solid #736d34;
+}
+
+.btn_sdgskerjasama {
+   border-radius: 20px;
+    border: 3px solid #736d34;
+}
+
+body {
+    background-color: #fdfbfb;
+    background-image: 
+        radial-gradient(at 15% 15%, rgba(184, 232, 252, 0.5) 0px, transparent 50%),
+        radial-gradient(at 85% 25%, rgba(249, 231, 159, 0.5) 0px, transparent 50%),
+        radial-gradient(at 50% 85%, rgba(245, 183, 177, 0.45) 0px, transparent 50%);
+    background-attachment: fixed;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    color: #222;
+    min-height: 100vh;
+    padding: 0; /* Diubah ke 0 agar header & navbar menempel penuh ke ujung layar */
+}
+
+/* --- HEADER & NAVBAR --- */
+.HeaderImg {
+    width: 100%;
+    display: block;
+}
+
+.navbar {
+    background-image: url("bg header.jpg");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    width: 100%;
+    padding: 15px 20px;
+    border-top: 5px solid rgb(70, 15, 15);
+    border-bottom: 5px solid #ffbade;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    width: 100%;
+}
+
+.navbar ul li a img {
+    height: 65px;
+    display: block;
+    transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.navbar ul li a:hover img {
+    transform: scale(1.1);
+    filter: brightness(1.15);
+}
+
+/* --- DROPDOWN --- */
+.dropdown {
+    position: relative;
+    padding-bottom: 12px;
+    margin-bottom: -12px;
+}
+
+.dropdown-analisis {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 180px;
+    background-color: #ffffff;
+    padding: 0;
+    border: 3px solid #5a2a27;
+    border-radius: 15px;
+    box-shadow: 0px 6px 0px #aee2ff;
+    overflow: hidden;
+    z-index: 999;
+}
+
+.dropdown:hover .dropdown-analisis {
+    display: flex;
+    flex-direction: column;
+}
+
+.dropdown-analisis a {
+    display: block;
+    padding: 12px 20px;
+    background-color: #ffffff;
+    border-bottom: 2px dashed #f8b4c4;
+    transition: 0.2s;
+}
+
+.dropdown-analisis a:last-child {
+    border-bottom: none;
+}
+
+.dropdown-analisis a:hover,
+.dropdown-analisis a:active {
+    background-color: #aee2ff;
+}
+
+.dropdown-analisis img {
+    height: 45px;
+    width: auto;
+    display: block;
+    margin: 0 auto;
+    transition: 0.2s;
+}
+
+.dropdown-analisis a:hover img {
+    transform: scale(1.06);
+}
+
+.dropdown-kerjasama {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 165px;
+    background-color: #ffffff;
+    border: 3px solid #5a2a27;
+    border-radius: 15px;
+    box-shadow: 0px 6px 0px #f8b4c4;
+    overflow: hidden;
+    z-index: 999;
+}
+
+.dropdown:hover .dropdown-kerjasama {
+    display: block;
+}
+
+.dropdown-kerjasama a {
+    display: block;
+    width: auto;
+    height: auto;
+    padding: 12px 16px;
+    color: #5a2a27;
+    background-color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 15px;
+    text-align: center;
+    border-bottom: 2px dashed #f8b4c4;
+    transition: 0.2s;
+}
+
+.dropdown-kerjasama a:last-child {
+    border-bottom: none;
+}
+
+.dropdown-kerjasama a:hover {
+    background-color: #aee2ff;
+    transform: none;
+}
+
+/* --- BORDER TOMBOL NAVBAR --- */
+.btn_home { border-radius: 20px; border: 3px solid #00546a; }
+.btn_analisis { border-radius: 20px; border: 3px solid #026a00; }
+.btn_kerjasama { border-radius: 20px; border: 3px solid #52006a; }
+.btn_aboutme { border-radius: 20px; border: 3px solid #6a4600; }
+.btn_sumber { border-radius: 20px; border: 3px solid #6A0000; }
+.bilateral_btn, .regional_btn, .multilateral_btn { border-radius: 20px; border: 3px solid #a83b74; }
+.btn_kasusnyata, .btn_kondisi, .btn_tantangan, .btn_peluangpotensi, .btn_peranmsy { border-radius: 20px; border: 3px solid #736d34; }
+.btn_solusi { border-radius: 20px; border: 3px solid #2f2f2f; }
+
+/* === HALAMAN KERJA SAMA BILATERAL === */
+.wadah-bilateral {
+    position: relative;
+    z-index: 10;
+    max-width: 900px;
+    margin: 20px auto 60px auto;
+    padding: 0 20px;
+    font-family: 'Quicksand', sans-serif;
+    color: #5a2a27;
+}
+
+.kartu-bilateral {
+    background-color: #ffffff;
+    border: 3px solid #5a2a27;
+    border-radius: 22px;
+    padding: 28px;
+    margin-bottom: 32px;
+}
+
+.kartu-bilateral.biru { box-shadow: 0px 8px 0px #aee2ff; }
+.kartu-bilateral.pink { box-shadow: 0px 8px 0px #f8b4c4; }
+.kartu-bilateral.kuning { box-shadow: 0px 8px 0px #fff3b0; }
+.kartu-bilateral.hijau { box-shadow: 0px 8px 0px #c8f7dc; }
+
+.label-bagian {
+    display: inline-block;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 18px;
+    padding: 6px 20px;
+    border: 3px solid #5a2a27;
+    border-radius: 50px;
+    margin-bottom: 16px;
+}
+
+.biru .label-bagian { background-color: #aee2ff; }
+.pink .label-bagian { background-color: #f8b4c4; }
+.kuning .label-bagian { background-color: #fff3b0; }
+.hijau .label-bagian { background-color: #c8f7dc; }
+
+/* === HALAMAN KERJA SAMA REGIONAL === */
+.wadah-regional {
+    position: relative;
+    z-index: 10;
+    max-width: 900px;
+    margin: 20px auto 60px auto;
+    padding: 0 20px;
+    font-family: 'Quicksand', sans-serif;
+    color: #5a2a27;
+}
+
+.kartu-reg {
+    background-color: #ffffff;
+    border: 3px solid #5a2a27;
+    border-radius: 22px;
+    padding: 28px;
+    margin-bottom: 32px;
+}
+
+.kartu-reg.biru { box-shadow: 0px 8px 0px #aee2ff; }
+.kartu-reg.pink { box-shadow: 0px 8px 0px #f8b4c4; }
+.kartu-reg.kuning { box-shadow: 0px 8px 0px #fff3b0; }
+.kartu-reg.hijau { box-shadow: 0px 8px 0px #c8f7dc; }
+
+.label-reg {
+    display: inline-block;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 18px;
+    padding: 6px 20px;
+    border: 3px solid #5a2a27;
+    border-radius: 50px;
+    margin-bottom: 16px;
+}
+
+.biru .label-reg { background-color: #aee2ff; }
+.pink .label-reg { background-color: #f8b4c4; }
+.kuning .label-reg { background-color: #fff3b0; }
+.hijau .label-reg { background-color: #c8f7dc; }
+
+.kartu-reg p {
+    font-size: 15.5px;
+    line-height: 1.7;
+    margin-bottom: 12px;
+}
+
+.kartu-reg p:last-child {
+    margin-bottom: 0;
+}
+
+.pengantar-reg {
+    margin-bottom: 18px !important;
+}
+
+/* Grid 4 Peran Indonesia (Bagian 3) */
+.grid-peran {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.box-peran {
+    background-color: #fff8fa;
+    border: 2.5px solid #5a2a27;
+    border-radius: 16px;
+    padding: 16px 18px;
+    transition: transform 0.2s;
+}
+
+.box-peran:hover {
+    transform: translateY(-3px);
+}
+
+.box-peran h3 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 16.5px;
+    margin-bottom: 6px;
+}
+
+.box-peran p {
+    font-size: 14.5px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.sorotan-asean {
+    background-color: #fff3b0;
+    border: 2.5px dashed #5a2a27;
+    border-radius: 16px;
+    padding: 16px 20px;
+}
+
+.tag-sorotan {
+    display: inline-block;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 13.5px;
+    background-color: #ffffff;
+    padding: 3px 14px;
+    border: 2px solid #5a2a27;
+    border-radius: 50px;
+    margin-bottom: 8px;
+}
+
+.sorotan-asean p {
+    margin: 0;
+    font-size: 15px;
+}
+
+/* Deretan Pil 11 Negara ASEAN (Bagian 4) */
+.daftar-negara {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.pil-negara {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 14.5px;
+    background-color: #e6fceb;
+    padding: 7px 16px;
+    border: 2.5px solid #5a2a27;
+    border-radius: 50px;
+    transition: background-color 0.2s;
+}
+
+.pil-negara:hover {
+    background-color: #c8f7dc;
+}
+
+/* Daftar 5 Program (Bagian 5) */
+.list-program {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.item-program {
+    background-color: #f2faff;
+    border: 2.5px solid #5a2a27;
+    border-left: 9px solid #aee2ff;
+    border-radius: 15px;
+    padding: 14px 18px;
+    transition: background-color 0.2s;
+}
+
+.item-program:hover {
+    background-color: #e3f4ff;
+}
+
+.item-program h3 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 16.5px;
+    margin-bottom: 4px;
+}
+
+.item-program p {
+    font-size: 14.5px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.catatan-bawah-program {
+    font-style: italic;
+    font-size: 15px;
+    padding-top: 4px;
+}
+
+/* Daftar Target SDG 4 (Bagian 6) */
+.list-target-reg {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.item-target-reg {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    background-color: #fffef2;
+    border: 2.5px solid #5a2a27;
+    border-radius: 16px;
+    padding: 15px 18px;
+}
+
+.badge-target-reg {
+    flex-shrink: 0;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 14px;
+    background-color: #fff3b0;
+    padding: 5px 14px;
+    border: 2.5px solid #5a2a27;
+    border-radius: 50px;
+    margin-top: 2px;
+}
+
+.item-target-reg h3 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 16.5px;
+    margin-bottom: 4px;
+}
+
+.item-target-reg p {
+    font-size: 14.5px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.penutup-reg {
+    background-color: #fff3b0;
+    border: 2.5px solid #5a2a27;
+    border-radius: 15px;
+    padding: 15px 20px;
+    text-align: center;
+    font-weight: 700;
+}
+
+.penutup-reg p {
+    margin: 0;
+    font-size: 15px;
+}
+
+/* Responsif di layar HP */
+@media (max-width: 680px) {
+    .grid-peran {
+        grid-template-columns: 1fr;
+    }
+    .item-target-reg {
+        flex-direction: column;
+        gap: 8px;
+    }
+}
+/* === HALAMAN KERJA SAMA REGIONAL (V2) === */
+.wadah-reg-v2 {
+    position: relative;
+    z-index: 10;
+    max-width: 920px;
+    margin: 20px auto 60px auto;
+    padding: 0 20px;
+    font-family: 'Quicksand', sans-serif;
+    color: #5a2a27;
+}
+
+.baris-dua {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    margin-bottom: 28px;
+}
+
+.baris-dua .kartu-v2 {
+    margin-bottom: 0;
+}
+
+.kartu-v2 {
+    background-color: #ffffff;
+    border: 3px solid #5a2a27;
+    border-radius: 22px;
+    padding: 25px;
+    margin-bottom: 28px;
+}
+
+.kartu-v2.biru { box-shadow: 0px 7px 0px #aee2ff; }
+.kartu-v2.pink { box-shadow: 0px 7px 0px #f8b4c4; }
+.kartu-v2.kuning { box-shadow: 0px 7px 0px #fff3b0; }
+.kartu-v2.hijau { box-shadow: 0px 7px 0px #c8f7dc; }
+
+.tag-v2 {
+    display: inline-block;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 17px;
+    padding: 5px 18px;
+    border: 3px solid #5a2a27;
+    border-radius: 50px;
+    margin-bottom: 14px;
+}
+
+.biru .tag-v2 { background-color: #aee2ff; }
+.pink .tag-v2 { background-color: #f8b4c4; }
+.kuning .tag-v2 { background-color: #fff3b0; }
+.hijau .tag-v2 { background-color: #c8f7dc; }
+
+.kartu-v2 p {
+    font-size: 15px;
+    line-height: 1.65;
+    margin-bottom: 10px;
+}
+
+.kartu-v2 p:last-child {
+    margin-bottom: 0;
+}
+
+/* 11 Negara Anggota */
+.grid-negara-v2 {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.pil-negara-bendera {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #eefcf2;
+    border: 2.5px solid #5a2a27;
+    border-radius: 50px;
+    padding: 6px 15px 6px 8px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 14px;
+    color: #5a2a27;
+    transition: background-color 0.2s;
+}
+
+.pil-negara-bendera:hover {
+    background-color: #c8f7dc;
+}
+
+.pil-negara-bendera img {
+    width: 26px;
+    height: 18px;
+    object-fit: cover;
+    border: 1.5px solid #5a2a27;
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+.grid-negara-v2 span {
+    background-color: #eefcf2;
+    border: 2px solid #5a2a27;
+    border-radius: 50px;
+    padding: 6px 14px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 14px;
+}
+
+/* List Peran Indonesia */
+.list-peran-v2 {
+    padding-left: 20px;
+    margin-bottom: 16px;
+}
+
+.list-peran-v2 li {
+    font-size: 15px;
+    line-height: 1.65;
+    margin-bottom: 8px;
+}
+
+.kotak-contoh-v2 {
+    background-color: #fff5f8;
+    border: 2.5px dashed #5a2a27;
+    border-radius: 14px;
+    padding: 13px 18px;
+    font-size: 14.5px;
+    line-height: 1.6;
+}
+
+/* Grid Program */
+.grid-program-v2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.item-prog {
+    background-color: #f3faff;
+    border: 2.5px solid #5a2a27;
+    border-radius: 15px;
+    padding: 14px 16px;
+}
+
+.item-prog.lebar {
+    grid-column: span 2;
+}
+
+.item-prog h3 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 16px;
+    margin-bottom: 4px;
+}
+
+.item-prog p {
+    font-size: 14px;
+    margin: 0;
+}
+
+/* Grid Target SDG 4 */
+.grid-target-v2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.box-target {
+    background-color: #fffef0;
+    border: 2.5px solid #5a2a27;
+    border-radius: 15px;
+    padding: 15px;
+}
+
+.kode-t {
+    display: inline-block;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 13px;
+    background-color: #fff3b0;
+    border: 2px solid #5a2a27;
+    border-radius: 50px;
+    padding: 2px 12px;
+    margin-bottom: 8px;
+}
+
+.box-target h3 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.box-target p {
+    font-size: 14px;
+    margin: 0;
+}
+
+.kesimpulan-v2 {
+    background-color: #fff3b0;
+    border: 2.5px solid #5a2a27;
+    border-radius: 14px;
+    padding: 13px 18px;
+    text-align: center;
+    font-weight: 700;
+}
+
+/* Responsif di HP */
+@media (max-width: 700px) {
+    .baris-dua,
+    .grid-program-v2,
+    .grid-target-v2 {
+        grid-template-columns: 1fr;
+    }
+    .item-prog.lebar {
+        grid-column: span 1;
+    }
+}
+
+.grid-peran-v2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.item-peran-v2 {
+    background-color: #fff8fa;
+    border: 2.5px solid #5a2a27;
+    border-radius: 15px;
+    padding: 14px 16px;
+    font-size: 14.5px;
+    line-height: 1.65;
+}
+
+@media (max-width: 700px) {
+    .grid-peran-v2 {
+        grid-template-columns: 1fr;
+    }
+}
